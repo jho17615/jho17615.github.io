@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -281,6 +280,25 @@
       object-fit: cover;
     }
 
+    /* 영상 데모: 오버레이 텍스트 숨김 + 영상 렌더링 */
+    .project-visual.has-video::after {
+      content: none;
+    }
+
+    .project-visual.has-video video,
+    .project-visual.has-video img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-visual.has-video video {
+      display: block;
+    }
+
     .project-visual.colored {
       background: linear-gradient(135deg, #EDE9FE 0%, #C4B5FD 50%, #DDD6FE 100%);
     }
@@ -426,8 +444,83 @@
       color: var(--primary-dim);
     }
 
-    .project-link.secondary {
+    /* ── Sort Toolbar ── */
+    .projects-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 0.4rem 0;
+    }
+
+    .projects-label {
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-secondary);
+    }
+
+    .projects-action-btns {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .projects-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .projects-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .projects-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sort-dropdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.82rem;
+      color: var(--text);
+      outline: none;
+      min-width: 90px;
+      cursor: pointer;
+    }
+
+    .sort-dropdown option {
+      color: var(--text);
+    }
+
+    /* active item highlight */
+    .project-item[data-sort="year"] {
+      background: rgba(37, 99, 235, 0.03);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-item[data-sort="name"] {
+      background: rgba(14, 165, 233, 0.03);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-item[data-sort="award"] {
+      background: rgba(37, 99, 235, 0.03);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
     }
 
     .project-link.secondary:hover {
@@ -1191,7 +1284,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <div class="hero-photo"><img src="profile.png" alt="조형우 프로필 사진"></div>
+      <div class="hero-photo"><img src="profile.png" alt="조형우 프로필 사진"></div> 
     </div>
   </section>
 
@@ -1323,8 +1416,82 @@
       <div class="section-label">Portfolio</div>
       <h2 class="section-title">Featured Projects</h2>
     </div>
+    <div class="projects-toolbar">
+      <div class="projects-action-btns">
+        <button class="projects-btn" data-sort="year" id="sort-year-btn">년도 ↓</button>
+        <button class="projects-btn" data-sort="name" id="sort-name-btn">이름 ↓</button>
+        <button class="projects-btn" data-sort="award" id="sort-award-btn">수상 ↓</button>
+      </div>
+    </div>
 
-    <div class="project-item">
+    <div class="project-item" data-sort="year">
+      <div class="project-visual colored has-video">
+        <video muted loop playsinline autoplay poster="smartdocsumm.png">
+          <source src="savepoint.mp4" type="video/mp4">
+          <img src="smartdocsumm.png" alt="Save Point 데모 이미지">
+        </video>
+      </div>
+      <div class="project-info">
+        <h3>Save Point — 게임 개발 기술 문서 AI 검색 플랫폼</h3>
+        <p>기술 문서를 자동 요약·분류하고, 문서 근거를 인용해 답하는 RAG 기반 검색 플랫폼</p>
+        <div class="project-meta">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2026</span></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">
+㈜더다울디앤씨 인턴십 · 팀 프로젝트 (4인) · 인증·문서 관리 백엔드 / 프론트엔드 · 요약·분류 LLM 파인튜닝</span></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">React · FastAPI · PostgreSQL · Qdrant · Redis · Docker · Qwen2.5 · Ollama</span></div>
+          <div class="meta-row"><span class="meta-label">AWARD</span><span class="meta-value">★ 우수프로젝트상 (심화 AI 학습모델 부문) · (주)글로벌아카데미 · 2026</span></div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/jho17615/save-point" class="project-link" target="_blank">GitHub ↗</a>
+        </div>
+        <details class="project-details">
+          <summary>자세히 보기 ▾</summary>
+          <div class="project-details-body">
+            <div class="detail-section">
+              <h5>배경</h5>
+              <p>게임 개발자는 Unity·Unreal 공식 레퍼런스부터 GDC 자료, 사내 기술 문서까지 서로 다른 곳에 흩어진 자료를 뒤지는 데 많은 시간을 씁니다. 정확한 용어를 알아야만 검색이 가능하고, 일반 LLM은 근거 없는 답(환각)을 내놓거나 이미지·스캔 PDF는 텍스트 추출조차 못하는 경우가 많습니다. 이를 해결하기 위해 문서 업로드부터 자동 요약·분류, 출처 인용 답변까지 한 흐름으로 제공하는 AI 검색 플랫폼을 4인 팀으로 약 4주간 개발했습니다.</p>
+            </div>
+            <div class="detail-section">
+              <h5> 담당 영역</h5>
+              <p>JWT 인증·소셜 로그인·계정 병합, 문서 승인·검색, 마이페이지·SuperAdmin 대시보드 UI, 웹 펫(AI 드론 마스코트), 요약·분류 LLM 파인튜닝 (FastAPI + React)</p>
+            </div>
+            <div class="detail-section">
+              <h5>주요 기능</h5>
+              <ul>
+                <li>JWT 인증 → 자동 갱신, HttpOnly 쿠키, PrivateRoute 라우트 보호</li>
+                <li>소셜 로그인 → Google·Kakao·Naver OAuth 2.0, 일반 계정과의 연동·병합 지원</li>
+                <li>문서 관리 → 개인/공용 문서 접근 제어, 공용 문서 승인·트리 동적 로딩, 고정핀·문서 검색</li>
+                <li>마이페이지·SuperAdmin 대시보드 UI, 라이트 테마·애니메이션</li>
+                <li>웹 펫(AI 드론 마스코트) → Three.js 3D 드론 오버레이, 상태 머신·감정 시스템 기반 자율 행동, 마우스 포획·던지기·스크롤·타이핑 반응, 말풍선 안내</li>
+                <li>요약·분류 LLM 파인튜닝 → Qwen2.5-14B로 13개 카테고리 분류 + 한국어 요약</li>
+                <li>(팀) 선별적 OCR → 하이브리드 검색·리랭킹 → SSE 스트리밍 RAG 챗봇, 답변마다 출처 청크 반환</li>
+              </ul>
+            </div>
+            <div class="detail-section">
+              <h5>기술적 도전 & 해결</h5>
+              <ul>
+                <li>세션 유지와 보안 양립 → 토큰을 type 클레임으로 access/refresh 구분하고 HttpOnly·SameSite=Strict 쿠키에 저장. 프론트 apiFetch가 401 시 /auth/refresh 후 재시도, 실패하면 /login 이동. 갱신 시 정지(BAN) 계정은 차단하고 쿠키 정리</li>
+                <li>소셜 로그인 계정 중복 방지 → 공통 함수로 ① provider 고유 ID 조회 ② 이메일로 기존 계정 자동 연동 ③ 신규 생성 순서 처리. 고아 연동 행 정리, user_id 중복 시 랜덤 접미사로 충돌 회피</li>
+                <li>계정 병합 → _merge_into로 소셜 연동·채팅·핀·북마크·알림·업로드 문서를 한 계정으로 이전(중복 핀/북마크 스킵) 후 원 계정 삭제. 병합 전 확인 모달과 5분짜리 임시 HttpOnly 쿠키로 대상 확인
+                <li>웹 펫 자율 행동 → 상태 머신(FSM)과 감정 수치(에너지·호기심·졸음)로 행동을 전환하고, 마우스 포획·관성 던지기, 스크롤 풍압, 타이핑 인지, UI 요소 위 안착·휴식까지 약 1,300줄 JS로 직접 구현. 고속 이동 시 부스터 파티클 트레일 적용</li></li>
+              </ul>
+            </div>
+            <div class="detail-section">
+              <h5>결과/의의</h5>
+              <ul>
+                <li>(주)글로벌아카데미 우수프로젝트상(심화 AI 학습모델 부문) 수상</li>
+                <li>업로드 → 요약·분류 → RAG 질의응답까지 이어지는 AI 풀스택 서비스를 4주 만에 완성</li>
+                <li>일반 가입·소셜 로그인이 섞여도 계정이 갈라지지 않는 인증·계정 병합 구조 설계</li>
+                <li>답변마다 출처 청크를 함께 반환해 검증 가능한 RAG 구조
+                <li>서비스 전 페이지에 얹히는 인터랙티브 AI 드론 마스코트로 사용자 경험 차별화</li></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="project-item" data-sort="year">
       <div class="project-visual colored"><img src="smart-factory.png" alt="Smart Factory Vision Monitor"></div>
       <div class="project-info">
         <h3>Smart Factory Vision Monitor</h3>
@@ -1378,7 +1545,7 @@
       </div>
     </div>
 
-    <div class="project-item">
+    <div class="project-item" data-sort="year">
       <div class="project-visual colored2"><img src="orderowl.png" alt="OrderOwl QR 주문 관리 시스템"></div>
       <div class="project-info">
         <h3>OrderOwl — QR 주문/매장 관리 시스템</h3>
@@ -1434,7 +1601,7 @@
       </div>
     </div>
 
-    <div class="project-item">
+    <div class="project-item" data-sort="year">
       <div class="project-visual colored3"><img src="ai-safety.jpg" alt="AI 산업현장 안전관리 위험감지 시스템"></div>
       <div class="project-info">
         <h3>산업 안전 비전 시스템 (AI Vision Safety Detection)</h3>
@@ -1491,15 +1658,15 @@
       </div>
     </div>
 
-    <div class="project-item">
+    <div class="project-item" data-sort="year">
       <div class="project-visual colored4"><img src="smartdocsumm.png" alt="SmartDocSumm 문서 인식 분류 자동화"></div>
       <div class="project-info">
         <h3>SmartDocSumm — 문서 인식·분류 자동화 시스템</h3>
-        <p>생성형 AI(Ollama·Gemma) 기반 문서 텍스트 추출·분류·요약 자동화 웹 시스템</p>
+        <p>생성형 AI(Ollama·Qwen2.5) 기반 문서 텍스트 추출·분류·요약 자동화 웹 시스템</p>
         <div class="project-meta">
           <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2026</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">더다올디앤씨 인턴십 · 백엔드 / 프론트엔드</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">FastAPI · React · TypeScript · Ollama · Gemma · EasyOCR · SQLite · Docker</span></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">㈜더다울디앤씨 인턴십 · 팀 프로젝트 (3인) · HWP 파서 / SSE 진행률 수신·취소 / 프론트엔드 대시보드</span></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">FastAPI · React · TypeScript · Ollama · Qwen2.5 · EasyOCR · SQLite · Docker</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/SmartDocSumm" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1509,21 +1676,20 @@
           <div class="project-details-body">
             <div class="detail-section">
               <h5>배경</h5>
-              <p>PDF·DOCX·HWP·PPTX 등 이기종 문서를 업로드하면 텍스트 추출 → 카테고리 분류 → AI 요약 → DB 저장까지 자동으로 처리하는 풀스택 문서 분석 시스템을 단독 설계·구현. AI 추론(로컬 LLM)의 긴 처리 시간을 사용자가 체감하지 않도록 실시간 진행률 피드백과 즉시 취소 가능한 처리 안정성에 집중.</p>
+              <p>PDF·DOCX·HWP·PPTX 등 여러 포맷의 문서가 섞여 있어 핵심을 파악하는 데 시간이 많이 걸립니다. 문서를 업로드하면 텍스트 추출 → 카테고리 분류 → AI 요약 → DB 저장까지 자동으로 처리하는 문서 분석 시스템을 3인 팀으로 개발했습니다. 로컬 LLM의 긴 추론 시간을 사용자가 체감하지 않도록 실시간 진행률 피드백과 즉시 취소에 집중했습니다.</p>
             </div>
             <div class="detail-section">
               <h5>담당 영역</h5>
-              <p>SSE 기반 실시간 처리 파이프라인, HWP 바이너리 파서, 프론트엔드 인증·대시보드 전반 (FastAPI + React/TypeScript + SQLite)</p>
+              <p>HWP 바이너리 파서, SSE 진행률 수신·취소(백엔드는 팀원과 공동), 프론트엔드 대시보드·회원가입(공동) (FastAPI + React/TypeScript)</p>
             </div>
             <div class="detail-section">
               <h5>주요 기능</h5>
               <ul>
-                <li>SSE 5단계 진행률 스트리밍 → 파일 수신(10%) → 텍스트 추출(50%) → AI 분류(65%) → 요약(90%) → DB 저장(100%) 실시간 이벤트 전송</li>
+                <li>SSE 5단계 진행률(공동) → 백엔드가 파일 수신(10%) → 텍스트 추출(50%) → AI 분류(65%) → 요약(90%) → DB 저장(100%) 이벤트를 전송하고, 프론트가 실시간으로 수신·표시</li>
                 <li>이중 취소 구조 → uuid task_id를 응답 헤더로 전달, AbortController(SSE 끊기) + cancel_flags(백엔드 루프 탈출) 동시 실행</li>
                 <li>HWP 파서 → OLE 컨테이너 오픈·zlib deflate 압축 해제·32bit 레코드 헤더 비트필드 파싱, OCR 전처리(LANCZOS 2배 업스케일·Contrast×1.8·Sharpness×2.0), CJK 가비지 필터로 인코딩 오염 해결</li>
-                <li>카테고리 분류 2단계 전략 → 1단계: 파일명 키워드 힌트 매칭으로 LLM 호출 없이 즉시 분류, 판단 불가 시에만 2단계 LLM 사용</li>
-                <li>Map-Reduce 요약 + LLM 파라미터 튜닝 → ThreadPoolExecutor(3) 병렬 청크 요약(temp=0.05) → 카테고리별 포맷 가이드 7종 최종 요약(temp=0.1), 정규식 후처리로 출력 품질 안정화</li>
-                <li>프론트엔드 → 쿠키 자동 로그인, fetch() + getReader() + TextDecoder SSE 수동 수신, 드래그&드롭·300ms 디바운싱·스마트 ellipsis 페이지네이션</li>
+                <li>프론트엔드 대시보드 → fetch() + getReader() + TextDecoder SSE 수동 수신, 드래그&드롭 업로드, 현재 페이지 주변만 보여주는 페이지네이션</li>
+                <li>(팀) 파일명 키워드 1차 분류 → 판단 불가 시 LLM 2차 분류, Map-Reduce 병렬 요약 + 카테고리별 포맷 가이드(Qwen2.5 3B)</li>
               </ul>
             </div>
             <div class="detail-section">
@@ -1531,8 +1697,7 @@
               <ul>
                 <li>HWP 지원 라이브러리 부재 → HWP 포맷 스펙 직접 분석해 OLE·zlib·비트필드 구현, OCR 전처리(업스케일·대비)와 CJK 필터로 저화질·인코딩 오염까지 대응</li>
                 <li>로컬 LLM 수십 초 추론 중 취소 불가 → SSE 헤더에 task_id 삽입, AbortController + cancel_flags 두 경로 동시 실행해 진행 단계 어디서든 즉시 종료</li>
-                <li>EventSource POST·쿠키 인증 미지원 → fetch() + response.body.getReader() + TextDecoder로 SSE 수동 파싱, 기존 쿠키 인증 흐름과 완전 호환</li>
-                <li>LLM 호출 비용·지연 최소화 → 파일명 키워드 힌트 1차 판단으로 분류 가능한 경우 LLM 아예 미호출, 분류 단계 지연 제거</li>
+                <li>EventSource POST·쿠키 인증 미지원 → fetch() + response.body.getReader() + TextDecoder로 SSE 수동 파싱, 기존 쿠키 인증 흐름과 호환</li>
               </ul>
             </div>
             <div class="detail-section">
@@ -1540,7 +1705,7 @@
               <ul>
                 <li>공개 라이브러리가 없는 HWP 포맷을 바이너리 스펙 분석으로 직접 지원해 PDF·DOCX와 동등한 추출 품질 달성</li>
                 <li>AI 처리의 긴 대기를 SSE 단계별 피드백 + 이중 즉시 취소 구조로 UX 저하 없이 해소</li>
-                <li>2단계 분류 전략 + LLM 파라미터 튜닝 + 출력 후처리로 로컬 소형 모델(qwen2.5:3b) 환경에서도 카테고리별 구조화된 요약 안정화</li>
+                <li>3인 팀에서 파일 처리(HWP)와 실시간 진행률·취소 UX 구간을 맡아 업로드부터 요약까지의 흐름 완성</li>
               </ul>
             </div>
           </div>
@@ -1548,7 +1713,7 @@
       </div>
     </div>
 
-    <div class="project-item">
+    <div class="project-item" data-sort="year">
       <div class="project-visual colored2"><img src="pothole.jpg" alt="포트홀 탐지 시스템"></div>
       <div class="project-info">
         <h3>포트홀 탐지 시스템 (Pothole Detection)</h3>
@@ -1594,7 +1759,7 @@
       </div>
     </div>
 
-    <div class="project-item">
+    <div class="project-item" data-sort="year">
       <div class="project-visual colored5"><img src="mfc-vision.png" alt="MFC 머신비전 제품 불량 검출기"></div>
       <div class="project-info">
         <h3>MFC 머신비전 제품 불량 검출기</h3>
@@ -1714,13 +1879,24 @@
     </div>
     <div class="timeline">
       <div class="timeline-item">
+        <div class="timeline-period">2026.04 — 2026.07</div>
+        <div class="timeline-content">
+          <h4>㈜더다울디앤씨</h4>
+          <div class="timeline-role">AI 개발 인턴 / 인턴십 수료</div>
+          <ul>
+            <li>AI 기반 문서 자동 분류·요약 모델 파인튜닝 및 성능 개선</li>
+            <li>FastAPI 기반 백엔드 API 개발 및 JWT 인증·소셜 로그인 구현</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
         <div class="timeline-period">2024.11 — 2025.07</div>
         <div class="timeline-content">
           <h4>㈜인스케이프</h4>
           <div class="timeline-role">AI비전솔루션 / 사원</div>
           <ul>
-            <li>신규 장비 도입 프로젝트 단독 수행, 측정 방법·레시피 약 4개월간 개발</li>
-            <li>신규 장비 작업 표준(SOP) 재정립, 정확성·안정성 확보 및 현장 안정화</li>
+            <li>신규 장비 도입 프로젝트 단독 수행 및 측정 방법·레시피 약 4개월간 개발</li>
+            <li>신규 장비 작업 표준(SOP) 재정립을 통한 측정 정확성·안정성 확보 및 현장 안정화</li>
           </ul>
         </div>
       </div>
@@ -1730,8 +1906,8 @@
           <h4>유현글로벌</h4>
           <div class="timeline-role">인사팀 / 주임</div>
           <ul>
-            <li>약 100명 직원 관리 및 관리·마케팅 업무 담당</li>
-            <li>다양한 이해관계자와 협력하며 조직 효율성 개선</li>
+            <li>약 100명 규모의 인력 관리 및 사내 마케팅·운영 업무 총괄</li>
+            <li>인사·행정 등 여러 부서의 실무를 독자적으로 수행하며 조직 운영 효율성 개선</li>
           </ul>
         </div>
       </div>
@@ -1745,6 +1921,13 @@
       <h2 class="section-title">학력 · 교육</h2>
     </div>
     <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">2026.04 — 2026.07</div>
+        <div class="timeline-content">
+          <h4>㈜글로벌아카데미</h4>
+          <div class="timeline-role">심화_AI학습모델(Ollama,Gemma)과 생성형AI을 활용한 문서 인식, 분류 자동화 시스템 개발</div>
+        </div>
+      </div>
       <div class="timeline-item">
         <div class="timeline-period">2025.07 — 2025.12</div>
         <div class="timeline-content">
@@ -1816,6 +1999,16 @@
       <h2 class="section-title">수상 · 자격</h2>
     </div>
     <div class="awards-timeline">
+      <div class="awards-timeline-item is-award">
+        <div class="awards-timeline-date">2026.07</div>
+        <div class="awards-timeline-content">
+          <div>
+            <div class="awards-timeline-title">우수프로젝트상 (심화 AI 학습모델 부문)</div>
+            <div class="awards-timeline-sub">㈜글로벌아카데미</div>
+          </div>
+          <span class="awards-badge">🏆 수상</span>
+        </div>
+      </div>
       <div class="awards-timeline-item is-award">
         <div class="awards-timeline-date">2025.12</div>
         <div class="awards-timeline-content">
@@ -1896,6 +2089,109 @@
   <footer>
     <p>© 2026 조형우. Backend Developer.</p>
   </footer>
+
+  <!-- Sort Logic -->
+  <script>
+    (function () {
+      var container = document.getElementById('projects');
+      if (!container) return;
+
+      var state = { key: 'year', asc: false };
+      var LABELS = { year: '년도', name: '이름', award: '수상' };
+
+      function getYear(el) {
+        var rows = el.querySelectorAll('.meta-row');
+        for (var i = 0; i < rows.length; i++) {
+          var spans = rows[i].querySelectorAll('span');
+          for (var j = 0; j < spans.length; j++) {
+            var t = spans[j].textContent.trim();
+            if (/^[0-9]{4}$/.test(t)) return parseInt(t, 10);
+          }
+        }
+        return 9999;
+      }
+
+      function getName(el) {
+        var h3 = el.querySelector('h3');
+        return h3 ? h3.textContent.trim() : '';
+      }
+
+      function getAward(el) {
+        var rows = el.querySelectorAll('.meta-row');
+        for (var i = 0; i < rows.length; i++) {
+          var lbl = rows[i].querySelector('.meta-label');
+          var val = rows[i].querySelector('.meta-value');
+          if (lbl && lbl.textContent.trim().toUpperCase() === 'AWARD') {
+            return val ? val.textContent.trim() : '';
+          }
+        }
+        return '';
+      }
+
+      function applySort(key, asc) {
+        var items = Array.prototype.slice.call(container.querySelectorAll('.project-item'), 0);
+
+        // in-place 정렬 후 순서대로 appendChild
+        items.sort(function (a, b) {
+          var cmp = 0;
+          if (key === 'year') {
+            cmp = getYear(a) - getYear(b);
+          } else if (key === 'name') {
+            var na = getName(a), nb = getName(b);
+            var aEng = /^[A-Za-z]/.test(na), bEng = /^[A-Za-z]/.test(nb);
+            if (aEng && !bEng) cmp = -1;
+            else if (!aEng && bEng) cmp = 1;
+            else cmp = na.localeCompare(nb, 'ko');
+          } else if (key === 'award') {
+            var aa = getAward(a), ab = getAward(b);
+            // ↓(asc=false): 수상 있는 것 먼저
+            // ↑(asc=true) : 수상 없는 것 먼저
+            if (aa && !ab) return asc ? 1 : -1;
+            if (!aa && ab) return asc ? -1 : 1;
+            cmp = aa.localeCompare(ab, 'ko');
+          }
+          return asc ? cmp : -cmp;
+        });
+
+        // 정렬된 items를 순서대로 container 끝에 붙이면
+        // 브라우저가 기존 위치에서 떼어내고 재삽입함
+        for (var i = 0; i < items.length; i++) {
+          container.appendChild(items[i]);
+        }
+
+        // 버튼 상태 업데이트
+        ['year', 'name', 'award'].forEach(function (k) {
+          var btn = document.getElementById('sort-' + k + '-btn');
+          if (!btn) return;
+          if (k === key) {
+            btn.classList.add('active');
+            btn.textContent = LABELS[k] + (asc ? ' ↑' : ' ↓');
+          } else {
+            btn.classList.remove('active');
+            btn.textContent = LABELS[k] + ' ↓';
+          }
+        });
+      }
+
+      // 버튼 이벤트
+      ['year', 'name', 'award'].forEach(function (key) {
+        var btn = document.getElementById('sort-' + key + '-btn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          if (state.key === key) {
+            state.asc = !state.asc;  // 같은 버튼: 토글
+          } else {
+            state.key = key;
+            state.asc = false;       // 다른 버튼: 내림차순으로 초기화
+          }
+          applySort(state.key, state.asc);
+        });
+      });
+
+      // 초기 정렬: 년도 내림차순
+      applySort('year', false);
+    })();
+  </script>
 
 </body>
 </html>
