@@ -87,7 +87,7 @@
     .hero {
       min-height: 680px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr auto;
       align-items: center;
       padding: 2.5rem 4rem;
       gap: 3rem;
@@ -127,9 +127,16 @@
 
     .hero-desc {
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: clamp(0.78rem, 1.05vw, 0.95rem);
       line-height: 1.7;
-      max-width: 560px;
+      max-width: none;
+    }
+
+    @media (min-width: 1025px) {
+      .hero-desc-line {
+        display: block;
+        white-space: nowrap;
+      }
     }
 
     .hero-em {
@@ -410,6 +417,7 @@
 
     .meta-row {
       display: flex;
+      align-items: flex-start;
       gap: 1rem;
       font-size: 0.75rem;
     }
@@ -417,11 +425,197 @@
     .meta-label {
       color: var(--text-muted);
       min-width: 80px;
+      flex-shrink: 0;
       font-family: 'JetBrains Mono', monospace;
+      padding-top: 0.12rem;
     }
 
     .meta-value {
       color: var(--text-secondary);
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .meta-chip.year {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .meta-chip.course {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .meta-chip.type {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: var(--primary-dim);
+      font-weight: 600;
+    }
+
+    .meta-chip.role {
+      background: var(--surface-elevated);
+      border-color: var(--border-light);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .meta-chip.stack {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .meta-chip.award {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      color: #B45309;
+      font-weight: 600;
+    }
+
+    /* ── Option B: Top Context Strip + Spec Rows ── */
+    .meta-context-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.15rem;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    .meta-badge-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      opacity: 0.72;
+    }
+
+    .meta-badge.year {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .meta-badge.type {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--primary-dim);
+      font-weight: 600;
+    }
+
+    .meta-badge.course {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .meta-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* ── Option C: Editorial Spec List + Accent Pills ── */
+    .project-meta.meta-c {
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-meta.meta-c .meta-row {
+      padding: 0.42rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .project-meta.meta-c .meta-label {
+      padding-top: 0;
+    }
+
+    .meta-val-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .meta-val-course {
+      color: var(--text-secondary);
+    }
+
+    .meta-pill-type {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.52rem;
+      border-radius: 5px;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .meta-pill-role {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.54rem;
+      border-radius: 5px;
+      background: #EFF6FF;
+      color: var(--primary-dim);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .meta-val-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .meta-val-award {
+      padding-left: 0.55rem;
+      border-left: 2px solid #D97706;
+      color: #B45309;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .project-item[hidden] {
+      display: none !important;
     }
 
     .project-links {
@@ -444,13 +638,124 @@
       color: var(--primary-dim);
     }
 
-    /* ── Sort Toolbar ── */
+    /* ── Sort & Filter Toolbar ── */
     .projects-toolbar {
       display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding: 0.4rem 0;
+    }
+
+    .projects-toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
-      padding: 0.4rem 0;
+      gap: 0.6rem;
+    }
+
+    .projects-filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .projects-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .filter-mode-btn,
+    .filter-reset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .filter-mode-btn.is-and {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: var(--primary-dim);
+    }
+
+    .filter-mode-btn:hover,
+    .filter-reset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .projects-filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .filter-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 54px;
+      text-transform: uppercase;
+    }
+
+    .filter-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .projects-empty {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-light);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .projects-empty[hidden] {
+      display: none !important;
     }
 
     .projects-label {
@@ -1048,8 +1353,16 @@
     body.slide-export .project-info  { grid-row: 1; grid-column: 2; }
     body.slide-export .project-info h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
     body.slide-export .project-info > p { font-size: 0.88rem; margin-bottom: 0.4rem; }
-    body.slide-export .project-meta { gap: 0.2rem; margin-bottom: 0.4rem; }
+    body.slide-export .project-meta { gap: 0.25rem; margin-bottom: 0.4rem; }
+    body.slide-export .meta-context-strip { padding-bottom: 0.35rem; margin-bottom: 0.1rem; gap: 0.3rem; }
+    body.slide-export .meta-badge { padding: 0.14rem 0.45rem; font-size: 0.72rem; }
+    body.slide-export .meta-specs { gap: 0.25rem; }
     body.slide-export .meta-row { font-size: 0.8rem; }
+    body.slide-export .meta-chip { padding: 0.1rem 0.45rem; font-size: 0.72rem; }
+    body.slide-export .project-meta.meta-c .meta-row { padding: 0.25rem 0; }
+    body.slide-export .projects-filter-bar,
+    body.slide-export .projects-filter-controls,
+    body.slide-export .projects-empty { display: none !important; }
     body.slide-export .project-links { margin-bottom: 0; }
 
     /* 상세: 전체 너비 3열, 배경·담당 단락 섹션 숨김 */
@@ -1138,7 +1451,11 @@
         align-items: center;
       }
       .hero-desc {
-        max-width: 500px;
+        font-size: 0.95rem;
+        max-width: 600px;
+      }
+      .hero-desc-line {
+        display: block;
       }
       .hero-photo {
         width: 300px;
@@ -1262,14 +1579,14 @@
   <!-- Hero -->
   <section class="hero" id="home">
     <div class="hero-left">
-      <span class="hero-greeting">Backend Developer</span>
+      <span class="hero-greeting">Backend / AI Developer</span>
       <h1 class="hero-title">
         <span class="line1">안녕하세요</span>
         <span class="line2">조형우입니다.</span>
       </h1>
       <p class="hero-desc">
-        한 번 맡은 일은 <strong class="hero-em">끝까지, 정확하고 깔끔하게</strong> 마무리해야 마음이 놓이는 개발자입니다.<br>
-        <strong class="hero-em">머신비전에서 백엔드로.</strong> 기술을 습득하는 사람에서 <strong class="hero-em">시스템을 완성하는 사람</strong>으로.
+        <span class="hero-desc-line">한 번 맡은 일은 <strong class="hero-em">끝까지, 정확하고 깔끔하게</strong> 마무리해야 마음이 놓이는 개발자입니다.</span>
+        <span class="hero-desc-line"><strong class="hero-em">머신비전 엔지니어</strong>에서 <strong class="hero-em">백엔드·AI 개발자</strong>로. 기술을 습득하는 사람에서 <strong class="hero-em">시스템을 완성하는 사람</strong>으로.</span>
       </p>
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">연락하기</a>
@@ -1417,28 +1734,70 @@
       <h2 class="section-title">Featured Projects</h2>
     </div>
     <div class="projects-toolbar">
-      <div class="projects-action-btns">
-        <button class="projects-btn" data-sort="year" id="sort-year-btn">년도 ↓</button>
-        <button class="projects-btn" data-sort="name" id="sort-name-btn">이름 ↓</button>
-        <button class="projects-btn" data-sort="award" id="sort-award-btn">수상 ↓</button>
+      <div class="projects-toolbar-top">
+        <div class="projects-action-btns">
+          <button class="projects-btn" data-sort="year" id="sort-year-btn">년도 ↓</button>
+          <button class="projects-btn" data-sort="name" id="sort-name-btn">이름 ↓</button>
+          <button class="projects-btn" data-sort="award" id="sort-award-btn">수상 ↓</button>
+        </div>
+        <div class="projects-filter-controls">
+          <span class="projects-count" id="projects-count">표시 8 / 8</span>
+          <button type="button" class="filter-mode-btn is-and" id="filter-mode-btn" title="클릭하여 AND/OR 전환">조건: AND</button>
+          <button type="button" class="filter-reset-btn" id="filter-reset-btn">초기화</button>
+        </div>
+      </div>
+      <div class="projects-filter-bar" id="projects-filter-bar">
+        <div class="filter-group">
+          <span class="filter-group-label">TYPE</span>
+          <button type="button" class="filter-chip" data-filter-type="type" data-filter-val="단독 개발">단독 개발</button>
+          <button type="button" class="filter-chip" data-filter-type="type" data-filter-val="팀 프로젝트">팀 프로젝트</button>
+          <button type="button" class="filter-chip" data-filter-type="award" data-filter-val="수상">수상작</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">YEAR</span>
+          <button type="button" class="filter-chip" data-filter-type="year" data-filter-val="2026">2026</button>
+          <button type="button" class="filter-chip" data-filter-type="year" data-filter-val="2025">2025</button>
+          <button type="button" class="filter-chip" data-filter-type="year" data-filter-val="2024">2024</button>
+          <button type="button" class="filter-chip" data-filter-type="year" data-filter-val="2023">2023</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">COURSE</span>
+          <button type="button" class="filter-chip" data-filter-type="course" data-filter-val="더다올디앤씨">㈜더다올디앤씨 인턴십</button>
+          <button type="button" class="filter-chip" data-filter-type="course" data-filter-val="한국소프트웨어기술진흥협회">KOSTA</button>
+          <button type="button" class="filter-chip" data-filter-type="course" data-filter-val="한국폴리텍대학">한국폴리텍대학</button>
+          <button type="button" class="filter-chip" data-filter-type="course" data-filter-val="두드림컴퓨터아카데미">두드림컴퓨터아카데미</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">STACK</span>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="React">React</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="FastAPI">FastAPI</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="Spring Boot">Spring Boot</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="Python">Python</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="Java">Java</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="YOLO">YOLO</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="OpenCV">OpenCV</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="C++">C++</button>
+          <button type="button" class="filter-chip" data-filter-type="stack" data-filter-val="Docker">Docker</button>
+        </div>
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202607">
       <div class="project-visual colored has-video">
-        <video muted loop playsinline autoplay poster="smartdocsumm.png">
+        <video src="savepoint.mp4" muted loop playsinline autoplay preload="auto">
           <source src="savepoint.mp4" type="video/mp4">
-          <img src="smartdocsumm.png" alt="Save Point 데모 이미지">
         </video>
       </div>
       <div class="project-info">
         <h3>Save Point — 게임 개발 기술 문서 AI 검색 플랫폼</h3>
         <p>기술 문서를 자동 요약·분류하고, 문서 근거를 인용해 답하는 RAG 기반 검색 플랫폼</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2026</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">㈜더다올디앤씨 인턴십 과정 · 팀 프로젝트 (4인) · 인증·문서 관리 백엔드 / 프론트엔드 · 요약·분류 LLM 파인튜닝</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">React · FastAPI · PostgreSQL · Qdrant · Redis · Docker · Qwen2.5 · Ollama</span></div>
-          <div class="meta-row"><span class="meta-label">AWARD</span><span class="meta-value">★ 우수프로젝트상 (심화 AI 학습모델 부문) · (주)글로벌아카데미 · 2026</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2026</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">㈜더다올디앤씨 인턴십 과정</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">팀 프로젝트 (4인)</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">인증·문서 관리 백엔드 / 프론트엔드</span><span class="meta-pill-role">요약·분류 LLM 파인튜닝</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">React · FastAPI · PostgreSQL · Qdrant · Redis · Docker · Qwen2.5 · Ollama</span></div>
+          <div class="meta-row"><span class="meta-label">AWARD</span><span class="meta-val-award">★ 우수프로젝트상 (심화 AI 학습모델 부문) · (주)글로벌아카데미 · 2026</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/save-point" class="project-link" target="_blank">GitHub ↗</a>
@@ -1490,16 +1849,18 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202512">
       <div class="project-visual colored"><img src="smart-factory.png" alt="Smart Factory Vision Monitor"></div>
       <div class="project-info">
         <h3>Smart Factory Vision Monitor</h3>
         <p>스마트팩토리 비전 검사 데이터를 실시간 모니터링·제어하는 풀스택 시스템</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2025</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">Java 기반 DevOps 개발자 양성 훈련과정 · 한국소프트웨어기술진흥협회 · 단독 개발 · 풀스택 (백엔드 / 프론트엔드 / 데스크톱 C#)</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">React · Spring Boot · Spring Security · MySQL · JWT · REST API · C#(WinForms)</span></div>
-          <div class="meta-row"><span class="meta-label">AWARD</span><span class="meta-value">★ 최우수상 · KOSTA · 2025</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2025</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">Java 기반 DevOps 개발자 양성 훈련과정 · 한국소프트웨어기술진흥협회</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">단독 개발</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">풀스택 (백엔드 / 프론트엔드 / 데스크톱 C#)</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">React · Spring Boot · Spring Security · MySQL · JWT · REST API · C#(WinForms)</span></div>
+          <div class="meta-row"><span class="meta-label">AWARD</span><span class="meta-val-award">★ 최우수상 · KOSTA · 2025</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/Smart-Factory-Vision-Monitor" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1544,15 +1905,17 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202509">
       <div class="project-visual colored2"><img src="orderowl.png" alt="OrderOwl QR 주문 관리 시스템"></div>
       <div class="project-info">
         <h3>OrderOwl — QR 주문/매장 관리 시스템</h3>
         <p>QR 기반 테이블 주문부터 매장·메뉴 관리까지 아우르는 풀스택 주문 시스템</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2025</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">Java 기반 DevOps 개발자 양성 훈련과정 · 한국소프트웨어기술진흥협회 · 팀 프로젝트 (3인) · 공통 MVC 프레임워크 설계 / 관리자 기능 / DB 스키마</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">Java · JSP · MySQL · AWS EC2 · Docker</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2025</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">Java 기반 DevOps 개발자 양성 훈련과정 · 한국소프트웨어기술진흥협회</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">팀 프로젝트 (3인)</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">공통 MVC 프레임워크 설계</span><span class="meta-pill-role">관리자 기능</span><span class="meta-pill-role">DB 스키마</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">Java · JSP · MySQL · AWS EC2 · Docker</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/OrderOwl" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1600,15 +1963,17 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202412">
       <div class="project-visual colored3"><img src="ai-safety.jpg" alt="AI 산업현장 안전관리 위험감지 시스템"></div>
       <div class="project-info">
         <h3>산업 안전 비전 시스템 (AI Vision Safety Detection)</h3>
         <p>YOLOv8 기반 산업 현장 위험요소 실시간 감지 시스템 (단독 개발)</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2024</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">AI응용 소프트웨어과 · 한국폴리텍대학 분당융합기술교육원 · 단독 개발 · 데이터 수집·학습 / 백엔드 연동 / 시스템 설계 전체</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">YOLOv8 · Python · FastAPI · Spring Boot · OpenCV · MediaPipe</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2024</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">AI응용 소프트웨어과 · 한국폴리텍대학 분당융합기술교육원</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">단독 개발</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">데이터 수집·학습</span><span class="meta-pill-role">백엔드 연동</span><span class="meta-pill-role">시스템 설계 전체</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">YOLOv8 · Python · FastAPI · Spring Boot · OpenCV · MediaPipe</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/AI-vision-safety-detection" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1657,15 +2022,17 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202605">
       <div class="project-visual colored4"><img src="smartdocsumm.png" alt="SmartDocSumm 문서 인식 분류 자동화"></div>
       <div class="project-info">
         <h3>SmartDocSumm — 문서 인식·분류 자동화 시스템</h3>
         <p>생성형 AI(Ollama·Qwen2.5) 기반 문서 텍스트 추출·분류·요약 자동화 웹 시스템</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2026</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">㈜더다올디앤씨 인턴십 과정 · 팀 프로젝트 (3인) · HWP 파서 / SSE 진행률 수신·취소 / 프론트엔드 대시보드</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">FastAPI · React · TypeScript · Ollama · Qwen2.5 · EasyOCR · SQLite · Docker</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2026</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">㈜더다올디앤씨 인턴십 과정</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">팀 프로젝트 (3인)</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">HWP 파서</span><span class="meta-pill-role">SSE 진행률 수신·취소</span><span class="meta-pill-role">프론트엔드 대시보드</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">FastAPI · React · TypeScript · Ollama · Qwen2.5 · EasyOCR · SQLite · Docker</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/SmartDocSumm" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1712,15 +2079,17 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202310">
       <div class="project-visual colored2"><img src="pothole.jpg" alt="포트홀 탐지 시스템"></div>
       <div class="project-info">
         <h3>포트홀 탐지 시스템 (Pothole Detection)</h3>
         <p>YOLOv5 기반 도로 포트홀 실시간 탐지 및 시각화 웹 시스템</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2023</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">영상지능기반 AI 전문가 · 두드림컴퓨터아카데미 · 팀 프로젝트 (4인) · 데이터 전처리 / AI 학습</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">YOLOv5 · Python · Django · Java/JSP · MySQL · OpenCV · Kakao Map API</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2023</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">영상지능기반 AI 전문가 · 두드림컴퓨터아카데미</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">팀 프로젝트 (4인)</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">데이터 전처리</span><span class="meta-pill-role">AI 학습</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">YOLOv5 · Python · Django · Java/JSP · MySQL · OpenCV · Kakao Map API</span></div>
         </div>
         <details class="project-details">
           <summary>자세히 보기 ▾</summary>
@@ -1758,15 +2127,17 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202409">
       <div class="project-visual colored5"><img src="mfc-vision.png" alt="MFC 머신비전 제품 불량 검출기"></div>
       <div class="project-info">
         <h3>MFC 머신비전 제품 불량 검출기</h3>
         <p>C++/MFC 기반 제품 표면 불량 검출 데스크톱 도구</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2024</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">AI응용 소프트웨어과 · 한국폴리텍대학 분당융합기술교육원 · 단독 개발 · 카메라 제어 / 이미지 프로세싱 / UI</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">C++ · MFC · OpenCV</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2024</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">AI응용 소프트웨어과 · 한국폴리텍대학 분당융합기술교육원</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">단독 개발</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">카메라 제어</span><span class="meta-pill-role">이미지 프로세싱</span><span class="meta-pill-role">UI</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">C++ · MFC · OpenCV</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/MFC-Machine-Vision-Product-Defect-Detector" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1813,15 +2184,17 @@
       </div>
     </div>
 
-    <div class="project-item" data-sort="year">
+    <div class="project-item" data-sort="year" data-sort-date="202406">
       <div class="project-visual colored2"><img src="mediapipe.png" alt="MediaPipe 손가락 숫자 인식"></div>
       <div class="project-info">
         <h3>MediaPipe 손가락 숫자 인식</h3>
         <p>MediaPipe 손 관절 추적 + Random Forest 기반 0~9 제스처 실시간 인식 ML 파이프라인</p>
-        <div class="project-meta">
-          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-value">2024</span></div>
-          <div class="meta-row"><span class="meta-label">ROLE</span><span class="meta-value">AI응용 소프트웨어과 · 한국폴리텍대학 분당융합기술교육원 · 단독 개발 · 데이터 수집 / 모델 학습 / 실시간 추론</span></div>
-          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-value">Python · MediaPipe · OpenCV · scikit-learn · Random Forest</span></div>
+        <div class="project-meta meta-c">
+          <div class="meta-row"><span class="meta-label">YEAR</span><span class="meta-val-year">2024</span></div>
+          <div class="meta-row"><span class="meta-label">COURSE</span><span class="meta-val-course">AI응용 소프트웨어과 · 한국폴리텍대학 분당융합기술교육원</span></div>
+          <div class="meta-row"><span class="meta-label">TYPE</span><div class="meta-chips"><span class="meta-pill-type">단독 개발</span></div></div>
+          <div class="meta-row"><span class="meta-label">ROLE</span><div class="meta-chips"><span class="meta-pill-role">데이터 수집</span><span class="meta-pill-role">모델 학습</span><span class="meta-pill-role">실시간 추론</span></div></div>
+          <div class="meta-row"><span class="meta-label">STACK</span><span class="meta-val-stack">Python · MediaPipe · OpenCV · scikit-learn · Random Forest</span></div>
         </div>
         <div class="project-links">
           <a href="https://github.com/jho17615/MediaPipe-handnumber" class="project-link secondary" target="_blank">GitHub ↗</a>
@@ -1866,6 +2239,10 @@
           </div>
         </details>
       </div>
+    </div>
+
+    <div class="projects-empty" id="projects-empty" hidden>
+      선택한 조건에 맞는 프로젝트가 없습니다. 조건을 줄이거나 초기화해 보세요.
     </div>
 
   </section>
@@ -2095,19 +2472,19 @@
       var container = document.getElementById('projects');
       if (!container) return;
 
-      var state = { key: 'year', asc: false };
+      var sortState = { keys: ['year'] };
+      var filterState = { mode: 'AND', active: [] };
       var LABELS = { year: '년도', name: '이름', award: '수상' };
 
       function getYear(el) {
-        var rows = el.querySelectorAll('.meta-row');
-        for (var i = 0; i < rows.length; i++) {
-          var spans = rows[i].querySelectorAll('span');
-          for (var j = 0; j < spans.length; j++) {
-            var t = spans[j].textContent.trim();
-            if (/^[0-9]{4}$/.test(t)) return parseInt(t, 10);
-          }
+        var sortDate = el.getAttribute('data-sort-date');
+        if (sortDate && /^[0-9]+$/.test(sortDate)) return parseInt(sortDate, 10);
+        var badges = el.querySelectorAll('.meta-badge, .meta-row span');
+        for (var i = 0; i < badges.length; i++) {
+          var t = badges[i].textContent.trim();
+          if (/^[0-9]{4}$/.test(t)) return parseInt(t, 10) * 100;
         }
-        return 9999;
+        return 999900;
       }
 
       function getName(el) {
@@ -2115,11 +2492,35 @@
         return h3 ? h3.textContent.trim() : '';
       }
 
+      function getMetaField(el, field) {
+        var key = field.toUpperCase();
+        var rows = el.querySelectorAll('.meta-row');
+        for (var i = 0; i < rows.length; i++) {
+          var lbl = rows[i].querySelector('.meta-label');
+          if (lbl && lbl.textContent.trim().toUpperCase() === key) {
+            var clone = rows[i].cloneNode(true);
+            var cloneLbl = clone.querySelector('.meta-label');
+            if (cloneLbl) cloneLbl.remove();
+            return clone.textContent.trim();
+          }
+        }
+        if (key === 'YEAR' || key === 'TYPE' || key === 'COURSE') {
+          var badge = el.querySelector('.meta-badge.' + key.toLowerCase());
+          if (badge) {
+            var bc = badge.cloneNode(true);
+            var bk = bc.querySelector('.meta-badge-key');
+            if (bk) bk.remove();
+            return bc.textContent.trim();
+          }
+        }
+        return '';
+      }
+
       function getAward(el) {
         var rows = el.querySelectorAll('.meta-row');
         for (var i = 0; i < rows.length; i++) {
           var lbl = rows[i].querySelector('.meta-label');
-          var val = rows[i].querySelector('.meta-value');
+          var val = rows[i].querySelector('.meta-value, .meta-chips, .meta-val-award');
           if (lbl && lbl.textContent.trim().toUpperCase() === 'AWARD') {
             return val ? val.textContent.trim() : '';
           }
@@ -2127,29 +2528,95 @@
         return '';
       }
 
-      function applySort(key, asc) {
+      function resumeVideos() {
+        container.querySelectorAll('.project-visual.has-video video').forEach(function (vid) {
+          var item = vid.closest('.project-item');
+          if (item && item.hidden) return;
+          vid.muted = true;
+          var p = vid.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () { vid.controls = true; });
+          }
+        });
+      }
+
+      function matchesFilter(el, f) {
+        if (f.type === 'year') {
+          return getMetaField(el, 'YEAR') === f.val;
+        }
+        if (f.type === 'type') {
+          return getMetaField(el, 'TYPE').indexOf(f.val) !== -1;
+        }
+        if (f.type === 'award') {
+          return getAward(el).length > 0;
+        }
+        if (f.type === 'course') {
+          return getMetaField(el, 'COURSE').indexOf(f.val) !== -1;
+        }
+        if (f.type === 'stack') {
+          var raw = getMetaField(el, 'STACK');
+          var tokens = raw.split(/[·,]/).map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+          var target = f.val.toLowerCase();
+          return tokens.some(function (tok) {
+            if (target === 'java') return tok === 'java' || tok.indexOf('java/') === 0;
+            if (target === 'yolo') return tok.indexOf('yolo') === 0;
+            return tok === target || tok.indexOf(target + '(') === 0;
+          });
+        }
+        return true;
+      }
+
+      function applyFilters() {
+        var items = Array.prototype.slice.call(container.querySelectorAll('.project-item'), 0);
+        var visible = 0;
+
+        items.forEach(function (item) {
+          var show = true;
+          if (filterState.active.length > 0) {
+            if (filterState.mode === 'AND') {
+              show = filterState.active.every(function (f) { return matchesFilter(item, f); });
+            } else {
+              show = filterState.active.some(function (f) { return matchesFilter(item, f); });
+            }
+          }
+          item.hidden = !show;
+          if (show) visible++;
+        });
+
+        var countEl = document.getElementById('projects-count');
+        if (countEl) countEl.textContent = '표시 ' + visible + ' / ' + items.length;
+
+        var emptyEl = document.getElementById('projects-empty');
+        if (emptyEl) emptyEl.hidden = visible > 0;
+
+        resumeVideos();
+      }
+
+      function applySort() {
         var items = Array.prototype.slice.call(container.querySelectorAll('.project-item'), 0);
 
-        // in-place 정렬 후 순서대로 appendChild
+        // 다중 키 정렬: 먼저 선택한 키가 1순위, 나중에 선택한 키가 2순위
         items.sort(function (a, b) {
-          var cmp = 0;
-          if (key === 'year') {
-            cmp = getYear(a) - getYear(b);
-          } else if (key === 'name') {
-            var na = getName(a), nb = getName(b);
-            var aEng = /^[A-Za-z]/.test(na), bEng = /^[A-Za-z]/.test(nb);
-            if (aEng && !bEng) cmp = -1;
-            else if (!aEng && bEng) cmp = 1;
-            else cmp = na.localeCompare(nb, 'ko');
-          } else if (key === 'award') {
-            var aa = getAward(a), ab = getAward(b);
-            // ↓(asc=false): 수상 있는 것 먼저
-            // ↑(asc=true) : 수상 없는 것 먼저
-            if (aa && !ab) return asc ? 1 : -1;
-            if (!aa && ab) return asc ? -1 : 1;
-            cmp = aa.localeCompare(ab, 'ko');
+          for (var i = 0; i < sortState.keys.length; i++) {
+            var key = sortState.keys[i];
+            var cmp = 0;
+            if (key === 'year') {
+              cmp = getYear(b) - getYear(a);
+            } else if (key === 'name') {
+              var na = getName(a), nb = getName(b);
+              var aEng = /^[A-Za-z]/.test(na), bEng = /^[A-Za-z]/.test(nb);
+              if (aEng && !bEng) cmp = -1;
+              else if (!aEng && bEng) cmp = 1;
+              else cmp = na.localeCompare(nb, 'ko');
+            } else if (key === 'award') {
+              var aa = getAward(a), ab = getAward(b);
+              if (aa && !ab) return -1;
+              if (!aa && ab) return 1;
+              cmp = aa.localeCompare(ab, 'ko');
+            }
+            if (cmp !== 0) return cmp;
           }
-          return asc ? cmp : -cmp;
+          return 0;
         });
 
         // 정렬된 items를 순서대로 container 끝에 붙이면
@@ -2158,37 +2625,88 @@
           container.appendChild(items[i]);
         }
 
-        // 버튼 상태 업데이트
+        var emptyEl = document.getElementById('projects-empty');
+        if (emptyEl) container.appendChild(emptyEl);
+
+        resumeVideos();
+
+        // 버튼 상태 업데이트 (선택된 순서 = 정렬 우선순위)
         ['year', 'name', 'award'].forEach(function (k) {
           var btn = document.getElementById('sort-' + k + '-btn');
           if (!btn) return;
-          if (k === key) {
+          var pos = sortState.keys.indexOf(k);
+          if (pos !== -1) {
             btn.classList.add('active');
-            btn.textContent = LABELS[k] + (asc ? ' ↑' : ' ↓');
+            btn.textContent = LABELS[k] + (pos + 1) + '↓';
+            btn.setAttribute('aria-pressed', 'true');
           } else {
             btn.classList.remove('active');
             btn.textContent = LABELS[k] + ' ↓';
+            btn.setAttribute('aria-pressed', 'false');
           }
         });
       }
 
-      // 버튼 이벤트
+      // 정렬 버튼 이벤트: 여러 개 선택 시 선택 순서대로 우선 정렬 적용
       ['year', 'name', 'award'].forEach(function (key) {
         var btn = document.getElementById('sort-' + key + '-btn');
         if (!btn) return;
         btn.addEventListener('click', function () {
-          if (state.key === key) {
-            state.asc = !state.asc;  // 같은 버튼: 토글
+          var pos = sortState.keys.indexOf(key);
+          if (pos !== -1) {
+            sortState.keys.splice(pos, 1);   // 이미 선택된 버튼 → 해제
           } else {
-            state.key = key;
-            state.asc = false;       // 다른 버튼: 내림차순으로 초기화
+            sortState.keys.push(key);        // 새로 선택 → 다음 우선순위로 추가
           }
-          applySort(state.key, state.asc);
+          if (sortState.keys.length === 0) {
+            sortState.keys.push('year');     // 최소 1개는 유지
+          }
+          applySort();
         });
       });
 
-      // 초기 정렬: 년도 내림차순
-      applySort('year', false);
+      // 필터 칩 이벤트 (다중 선택)
+      var filterChips = document.querySelectorAll('#projects-filter-bar .filter-chip');
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var type = chip.getAttribute('data-filter-type');
+          var val = chip.getAttribute('data-filter-val');
+          var idx = filterState.active.findIndex(function (f) { return f.type === type && f.val === val; });
+          if (idx !== -1) {
+            filterState.active.splice(idx, 1);
+            chip.classList.remove('active');
+          } else {
+            filterState.active.push({ type: type, val: val });
+            chip.classList.add('active');
+          }
+          applyFilters();
+        });
+      });
+
+      // AND / OR 모드 전환
+      var modeBtn = document.getElementById('filter-mode-btn');
+      if (modeBtn) {
+        modeBtn.addEventListener('click', function () {
+          filterState.mode = filterState.mode === 'AND' ? 'OR' : 'AND';
+          modeBtn.textContent = '조건: ' + filterState.mode;
+          modeBtn.classList.toggle('is-and', filterState.mode === 'AND');
+          applyFilters();
+        });
+      }
+
+      // 필터 초기화
+      var resetBtn = document.getElementById('filter-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          filterState.active = [];
+          filterChips.forEach(function (c) { c.classList.remove('active'); });
+          applyFilters();
+        });
+      }
+
+      // 초기 정렬 및 필터 카운트 반영
+      applySort();
+      applyFilters();
     })();
   </script>
 
