@@ -1,10 +1,10 @@
 {
   "env": {
     "ANTHROPIC_BASE_URL": "http://localhost:20128",
-    "ANTHROPIC_AUTH_TOKEN": "sk-dea613bde6e7c78d-11210f-b313bd09",
-    "ANTHROPIC_MODEL": "omniroute-combo",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "omniroute-combo",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "omniroute-combo",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "omniroute-combo"
+    "ANTHROPIC_AUTH_TOKEN": "sk-218cba039d45c909-7f3c86-2259905d",
+    "ANTHROPIC_MODEL": "my",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "my",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "my",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "my"
   }
 }
